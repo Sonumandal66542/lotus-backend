@@ -15,7 +15,7 @@ const quoteSchema = new mongoose.Schema({
   phone: String,
   message: String,
   consentMarketing: Boolean,
-  consentSMS: Boolean,
+  // consentSMS: Boolean,
 }, { timestamps: true });
 
 module.exports = mongoose.model("Quote", quoteSchema);

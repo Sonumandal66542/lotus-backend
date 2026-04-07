@@ -27,10 +27,8 @@ module.exports.postQuote = asyncHandler(async (req, res) => {
 
         <h3>Details</h3>
         <p><b>Type:</b> ${req.body.type}</p>
-        <p><b>Start Date:</b> ${req.body.startDate}</p>
-        <p><b>City:</b> ${req.body.city}</p>
-
-        <p><b>Message:</b> ${req.body.message}</p>
+         <p><b>Message:</b> ${req.body.message}</p>
+          <p><b>Message:</b> ${req.body.consentMarketing}</p>
       `,
     };
 
