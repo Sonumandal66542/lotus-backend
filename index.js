@@ -27,14 +27,13 @@ const mongoDbConnection = async () => {
     isConnected=true
   } catch (error) {
     console.log(error);
-    process.exit();
   }
 };
 
-// Connect to DB once on startup
-await mongoDbConnection();
-
-app.use((req,res,next)=>{
+app.use(async (req,res,next)=>{
+  if(!isConnected){
+    await mongoDbConnection();
+  }
   res.removeHeader('Content-Security-Policy');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   next()
