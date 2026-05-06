@@ -25,10 +25,7 @@ const errorHandler = require("./Middlewares/error");
 let isConnected = false;
 const mongoDbConnection = async () => {
   try {
-    await mongoose.connect(process.env.DB_CONNECTION, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.DB_CONNECTION);
     console.log("Mongo connected");
     isConnected = true;
   } catch (error) {
