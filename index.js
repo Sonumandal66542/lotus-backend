@@ -25,22 +25,39 @@ const errorHandler = require("./Middlewares/error");
 let isConnected = false;
 const mongoDbConnection = async () => {
   try {
-    await mongoose.connect(process.env.DB_CONNECTION,{useNewUrlParser:true,useUnifiedTopology:true});
-    console.log("Mongo connected")
-    isConnected=true
+    await mongoose.connect(process.env.DB_CONNECTION, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log("Mongo connected");
+    isConnected = true;
   } catch (error) {
-    console.log(error);
+    console.error("Mongo connection failed:", error.message || error);
+    throw error;
   }
 };
 
-app.use(async (req,res,next)=>{
-  if(!isConnected){
-    await mongoDbConnection();
+app.use(async (req, res, next) => {
+  if (!mongoose.connection.readyState) {
+    try {
+      await mongoDbConnection();
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Database connection failed",
+        error: error.message,
+      });
+    }
   }
-  res.removeHeader('Content-Security-Policy');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  next()
-})
+
+  res.removeHeader("Content-Security-Policy");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  next();
+});
+
+app.get("/", (req, res) => {
+  res.json({ success: true, message: "API is running" });
+});
 
 //Routes Middlewares
 app.use("/api/v1/", contactRoute);
