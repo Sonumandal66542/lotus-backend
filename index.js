@@ -17,24 +17,35 @@ const quoteRoute = require("./Routes/quoteRoutes");
 
 const errorHandler = require("./Middlewares/error");
 
+
+
+let isConnected = false;
+const mongoDbConnection = async () => {
+  try {
+    mongoose.connect(process.env.DB_CONNECTION,{useNewUrlParser:true,useUnifiedTopology:true});
+    console.log("Mongo connected")
+    isConnected=true
+  } catch (error) {
+    console.log(error);
+    process.exit();
+  }
+};
+app.use((req,res,next)=>{
+if(!isConnected){
+
+  mongoDbConnection();
+}
+next()
+})
+
 //Routes Middlewares
 app.use("/api/v1/", contactRoute);
 app.use("/api/v1", quoteRoute);
 
 app.use(errorHandler);
 
-const mongoDbConnection = async () => {
-  try {
-    mongoose.connect(process.env.DB_CONNECTION);
-    console.log("Mongo connected");
-  } catch (error) {
-    console.log(error);
-    process.exit();
-  }
-};
 
-mongoDbConnection();
-
-app.listen(PORT, () => {
-  console.log(`Server is running at ${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`Server is running at ${PORT}`);
+// });
+module.exports=app
