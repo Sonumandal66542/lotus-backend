@@ -10,6 +10,9 @@ const cors = require("cors");
 app.use(cors());
 app.use(express.json());
 
+app.get("/", (req, res) => {
+  res.send("API is running");
+});
 //Routes Imports
 const contactRoute = require("./Routes/contactRoute");
 const quoteRoute = require("./Routes/quoteRoutes");
