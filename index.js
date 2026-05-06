@@ -22,7 +22,7 @@ const errorHandler = require("./Middlewares/error");
 let isConnected = false;
 const mongoDbConnection = async () => {
   try {
-    mongoose.connect(process.env.DB_CONNECTION,{useNewUrlParser:true,useUnifiedTopology:true});
+    await mongoose.connect(process.env.DB_CONNECTION,{useNewUrlParser:true,useUnifiedTopology:true});
     console.log("Mongo connected")
     isConnected=true
   } catch (error) {
@@ -30,12 +30,14 @@ const mongoDbConnection = async () => {
     process.exit();
   }
 };
-app.use((req,res,next)=>{
-if(!isConnected){
 
-  mongoDbConnection();
-}
-next()
+// Connect to DB once on startup
+await mongoDbConnection();
+
+app.use((req,res,next)=>{
+  res.removeHeader('Content-Security-Policy');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next()
 })
 
 //Routes Middlewares
